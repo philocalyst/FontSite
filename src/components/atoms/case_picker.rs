@@ -1,6 +1,6 @@
 // src/components/atoms/case_picker.rs
 use crate::models::playground::CaseMode;
-use leptos::*;
+use leptos::{prelude::*, view};
 
 #[component]
 pub fn CasePicker(

@@ -1,5 +1,5 @@
 // src/components/filters_sidebar.rs
-use leptos::*;
+use leptos::{prelude::*, *};
 
 use crate::components::atoms::multi_select::*;
 use crate::models::{

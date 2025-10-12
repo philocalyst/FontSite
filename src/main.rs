@@ -1,7 +1,6 @@
 // src/main.rs
+use leptos::mount::mount_to_body;
 use leptos::*;
-use leptos_meta::*;
-use leptos_router::*;
 
 mod components;
 mod models;

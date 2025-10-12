@@ -1,5 +1,5 @@
 // src/components/atoms/multi_select.rs
-use leptos::*;
+use leptos::{prelude::*, view, For};
 use std::collections::HashSet;
 use std::hash::Hash;
 
@@ -11,7 +11,7 @@ pub fn MultiSelect<T>(
     display: impl Fn(&T) -> &str + 'static + Copy,
 ) -> impl IntoView
 where
-    T: Clone + PartialEq + Eq + Hash + 'static,
+    T: Clone + PartialEq + Eq + Hash + 'static + Send + Sync,
 {
     let toggle = move |option: T| {
         let mut new_selected = selected.get();

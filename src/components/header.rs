@@ -1,6 +1,6 @@
 // src/components/header.rs
-use leptos::*;
-use leptos_router::*;
+use leptos::{prelude::*, *};
+use leptos_router::components::A;
 use web_sys::KeyboardEvent;
 
 use crate::components::filters_sidebar::FiltersSidebar;

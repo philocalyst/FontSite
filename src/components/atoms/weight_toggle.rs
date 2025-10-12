@@ -1,5 +1,5 @@
 // src/components/atoms/weight_toggle.rs
-use leptos::*;
+use leptos::{prelude::*, view};
 use crate::models::font::WeightValue;
 
 #[component]

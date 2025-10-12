@@ -1,5 +1,5 @@
 // src/components/font_list_page.rs
-use leptos::*;
+use leptos::{prelude::*, *};
 
 use super::clear_filters_button::ClearFiltersButton;
 use super::font_card::FontCard;

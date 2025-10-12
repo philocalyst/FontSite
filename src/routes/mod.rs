@@ -1,6 +1,8 @@
 // src/routes/mod.rs
-use leptos::*;
-use leptos_router::*;
+use leptos::{prelude::*, *};
+use leptos_router::components::{Route, Router, Routes};
+use leptos_router::hooks::use_params_map;
+use leptos_router::path;
 
 use crate::components::{font_detail_page::FontDetailPage, font_list_page::FontListPage};
 use crate::models::FontSlug;

@@ -1,5 +1,5 @@
 // src/components/download_modal.rs
-use leptos::*;
+use leptos::{prelude::*, *};
 use std::sync::Arc;
 
 use crate::models::LoadedFontFamily;

@@ -3,7 +3,7 @@
 
 use super::filter::ActiveFilters;
 use super::playground::PlaygroundState;
-use leptos_router::*;
+use leptos_router::params::ParamsMap;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

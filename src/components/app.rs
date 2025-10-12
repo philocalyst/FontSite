@@ -1,9 +1,9 @@
 // src/components/app.rs
+use leptos::prelude::ElementChild;
 use leptos::*;
 use leptos_meta::*;
-use leptos_router::*;
 
-use crate::routes::Routes;
+use crate::routes::AppRoutes;
 use crate::state::provide_app_state;
 
 #[component]
