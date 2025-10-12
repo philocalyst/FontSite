@@ -12,13 +12,16 @@ pub fn App() -> impl IntoView {
     provide_app_state();
 
     view! {
-        <Html lang="en"/>
-        <Meta charset="utf-8"/>
-        <Meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <Title text="Baladi - Font Discovery"/>
-
-        <main class="app">
-            <Routes/>
-        </main>
+        <Html lang="en" dir="ltr" />
+        <head>
+            <Meta charset="utf-8"/>
+            <Meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <Title text="Baladi - Font Discovery"/>
+        </head>
+        <body>
+            <main class="app">
+                <AppRoutes/>
+            </main>
+        </body>
     }
 }

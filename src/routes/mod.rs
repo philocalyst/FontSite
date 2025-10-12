@@ -8,13 +8,15 @@ use crate::components::{font_detail_page::FontDetailPage, font_list_page::FontLi
 use crate::models::FontSlug;
 
 #[component]
-pub fn Routes() -> impl IntoView {
+pub fn AppRoutes() -> impl IntoView {
     view! {
         <Router>
-            <Routes>
-                <Route path="/" view=FontListPage/>
-                <Route path="/:slug" view=FontDetailRoute/>
-            </Routes>
+            <main>
+                <Routes fallback=|| view! { <div>"Route not found"</div> }>
+                    <Route path=path!("/") view=FontListPage/>
+                    <Route path=path!("/:slug") view=FontDetailRoute/>
+                </Routes>
+            </main>
         </Router>
     }
 }

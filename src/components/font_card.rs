@@ -8,8 +8,8 @@ use crate::models::{LoadedFontFamily, PlaygroundState, WeightValue};
 
 #[component]
 pub fn FontCard(font: Arc<LoadedFontFamily>) -> impl IntoView {
-    let (playground, set_playground) = create_signal(PlaygroundState::default());
-    let (current_weight_idx, set_current_weight_idx) = create_signal(0usize);
+    let (playground, set_playground) = signal(PlaygroundState::default());
+    let (current_weight_idx, set_current_weight_idx) = signal(0usize);
 
     let weights: Vec<WeightValue> = font.members.iter().map(|m| m.weight).collect();
 
@@ -40,10 +40,10 @@ pub fn FontCard(font: Arc<LoadedFontFamily>) -> impl IntoView {
     };
 
     view! {
-        <A href=format!("/{}", font.slug) class="font-card">
+        <A href=format!("/{}" , font.slug) class="font-card">
             <div class="font-card-header">
                 <div class="font-card-title">
-                    <h2>{&font.name}</h2>
+                    <h2>{font.name.clone()}</h2>
                     <span class="font-form">{font.form.as_str()}</span>
                 </div>
 
@@ -88,7 +88,7 @@ pub fn FontCard(font: Arc<LoadedFontFamily>) -> impl IntoView {
                     min=crate::models::playground::FontSize::min()
                     max=crate::models::playground::FontSize::max()
                     step=1.0
-                    unit=Some("px")
+                    unit="px"
                 />
 
                 <slider::Slider
@@ -111,7 +111,7 @@ pub fn FontCard(font: Arc<LoadedFontFamily>) -> impl IntoView {
                     min=crate::models::playground::LetterSpacing::min()
                     max=crate::models::playground::LetterSpacing::max()
                     step=0.01
-                    unit=Some("em")
+                    unit="em"
                 />
             </div>
         </A>

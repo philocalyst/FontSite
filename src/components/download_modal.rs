@@ -35,7 +35,7 @@ pub fn DownloadModal(
             <div class="modal-overlay" on:click=backdrop_click>
                 <div class="modal download-modal" on:click=modal_click>
                     <div class="modal-header">
-                        <h2>"Download " {&font.name}</h2>
+                        <h2>"Download " {font.name.clone()}</h2>
                         <button class="close-button" on:click=move |_| on_close()>
                             "×"
                         </button>

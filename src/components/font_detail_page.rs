@@ -48,7 +48,7 @@ pub fn FontDetailPage(slug: Signal<FontSlug>) -> impl IntoView {
                                         min=crate::models::playground::FontSize::min()
                                         max=crate::models::playground::FontSize::max()
                                         step=1.0
-                                        unit=Some("px")
+                                        unit="px"
                                     />
                                     <Slider
                                         label="Line Spacing"
@@ -73,7 +73,7 @@ pub fn FontDetailPage(slug: Signal<FontSlug>) -> impl IntoView {
                                         min=crate::models::playground::LetterSpacing::min()
                                         max=crate::models::playground::LetterSpacing::max()
                                         step=0.01
-                                        unit=Some("em")
+                                        unit="em"
                                     />
                                 </div>
 
@@ -120,7 +120,7 @@ fn FontDetailHeader(
     view! {
         <header class="font-detail-header">
             <div>
-                <h1>{&font.name}</h1>
+                <h1>{font.name.clone()}</h1>
                 <p class="font-form">{font.form.as_str()}</p>
             </div>
             <button class="download-button" on:click=move |_| on_download()>
@@ -149,7 +149,7 @@ fn WeightPlayground(
     view! {
         <div class="weight-item">
             <div class="weight-info">
-                <span class="weight-name">{&member.style_name}</span>
+                <span class="weight-name">{member.style_name.clone()}</span>
                 <span class="weight-value">{member.weight.value()}</span>
             </div>
             <div class="weight-playground" contenteditable="true" style=font_style>
@@ -164,15 +164,16 @@ fn WeightPlayground(
 
 #[component]
 fn FontMetadata(font: Arc<LoadedFontFamily>) -> impl IntoView {
+    let website = font.website.clone();
     view! {
         <section class="font-metadata">
             <h2>"Metadata"</h2>
             <dl>
                 <dt>"License"</dt>
-                <dd>{&font.license}</dd>
+                <dd>{font.license.clone()}</dd>
                 <dt>"Publication Date"</dt>
-                <dd>{&font.publication_date}</dd>
-                <Show when=move || font.website.is_some()>
+                <dd>{font.publication_date.clone()}</dd>
+                <Show when=move || website.is_some()>
                     <dt>"Website"</dt>
                     <dd>
                         <a href=font.website.clone().unwrap() target="_blank">
@@ -187,11 +188,12 @@ fn FontMetadata(font: Arc<LoadedFontFamily>) -> impl IntoView {
 
 #[component]
 fn FontAbout(font: Arc<LoadedFontFamily>) -> impl IntoView {
+    let description = font.description.clone();
     view! {
         <section class="font-about">
             <h2>"About"</h2>
-            <p class="summary">{&font.summary}</p>
-            <Show when=move || font.description.is_some()>
+            <p class="summary">{font.summary.clone()}</p>
+            <Show when=move || description.is_some()>
                 <p class="description">{font.description.clone().unwrap()}</p>
             </Show>
         </section>
@@ -200,21 +202,24 @@ fn FontAbout(font: Arc<LoadedFontFamily>) -> impl IntoView {
 
 #[component]
 fn FontContributors(font: Arc<LoadedFontFamily>) -> impl IntoView {
+    let foundry_website = font.foundry.website.clone();
+    let designers = font.designers.clone();
+    let contributors = font.contributors.clone();
     view! {
         <section class="font-contributors">
             <h2>"Contributors"</h2>
 
             <div class="foundry">
                 <h3>"Foundry"</h3>
-                <p>{&font.foundry.name}</p>
-                <Show when=move || font.foundry.website.is_some()>
+                <p>{font.foundry.name.clone()}</p>
+                <Show when=move || foundry_website.is_some()>
                     <a href=font.foundry.website.clone().unwrap() target="_blank">
                         "Website"
                     </a>
-                </Show>
+                </Show>.
             </div>
 
-            <Show when=move || !font.designers.is_empty()>
+            <Show when=move || !designers.is_empty()>
                 <div class="designers">
                     <h3>"Designers"</h3>
                     <ul>
@@ -229,7 +234,7 @@ fn FontContributors(font: Arc<LoadedFontFamily>) -> impl IntoView {
                 </div>
             </Show>
 
-            <Show when=move || !font.contributors.is_empty()>
+            <Show when=move || !contributors.is_empty()>
                 <div class="contributors">
                     <h3>"Contributors"</h3>
                     <ul>
@@ -249,13 +254,15 @@ fn FontContributors(font: Arc<LoadedFontFamily>) -> impl IntoView {
 
 #[component]
 fn PersonCard(person: crate::models::Person) -> impl IntoView {
+    let role = person.role.clone();
+    let website = person.website.clone();
     view! {
         <li class="person-card">
-            <span class="person-name">{&person.name}</span>
-            <Show when=move || person.role.is_some()>
+            <span class="person-name">{person.name.clone()}</span>
+            <Show when=move || role.is_some()>
                 <span class="person-role">{person.role.clone().unwrap()}</span>
             </Show>
-            <Show when=move || person.website.is_some()>
+            <Show when=move || website.is_some()>
                 <a href=person.website.clone().unwrap() target="_blank">
                     "Website"
                 </a>
