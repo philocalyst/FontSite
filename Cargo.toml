@@ -5,3 +5,7 @@ edition = "2024"
 
 [dependencies]
 leptos = "0.8.10"
+leptos_meta = "0.8.5"
+leptos_router = "0.8.8"
+serde = { version = "1.0.228", features = ["derive"] }
+urlencoding = "2.1.3"
