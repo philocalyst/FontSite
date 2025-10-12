@@ -2,7 +2,8 @@
 //! Global application state
 
 use crate::models::{ActiveFilters, LoadedFontFamily};
-use leptos::prelude::{create_signal, expect_context, provide_context, ReadSignal, WriteSignal};
+use leptos::prelude::Get;
+use leptos::prelude::{ReadSignal, WriteSignal, expect_context, provide_context, signal};
 use std::sync::Arc;
 
 #[derive(Clone)]
@@ -19,10 +20,10 @@ pub struct AppState {
 
 impl AppState {
     pub fn new() -> Self {
-        let (fonts, set_fonts) = create_signal(Vec::new());
-        let (filters, set_filters) = create_signal(ActiveFilters::default());
-        let (search_query, set_search_query) = create_signal(String::new());
-        let (filters_open, set_filters_open) = create_signal(false);
+        let (fonts, set_fonts) = signal(Vec::new());
+        let (filters, set_filters) = signal(ActiveFilters::default());
+        let (search_query, set_search_query) = signal(String::new());
+        let (filters_open, set_filters_open) = signal(false);
 
         Self {
             fonts,
