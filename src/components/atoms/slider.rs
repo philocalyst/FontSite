@@ -1,5 +1,5 @@
 // src/components/atoms/slider.rs
-use leptos::{prelude::*, view, Show};
+use leptos::{prelude::*, view};
 
 #[component]
 pub fn Slider(

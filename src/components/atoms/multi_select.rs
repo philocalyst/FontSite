@@ -1,5 +1,5 @@
 // src/components/atoms/multi_select.rs
-use leptos::{prelude::*, view, For};
+use leptos::{prelude::*, view};
 use std::collections::HashSet;
 use std::hash::Hash;
 

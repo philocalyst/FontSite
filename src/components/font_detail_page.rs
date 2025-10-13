@@ -1,5 +1,6 @@
 // src/components/font_detail_page.rs
 use leptos::{prelude::*, *};
+use std::rc::Rc;
 use std::sync::Arc;
 
 use super::atoms::slider::Slider;

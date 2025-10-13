@@ -1,5 +1,6 @@
 // src/components/font_card.rs
-use leptos::{prelude::*, *};
+use leptos::{prelude::*, view};
+
 use leptos_router::components::A;
 use std::sync::Arc;
 
