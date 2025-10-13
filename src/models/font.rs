@@ -151,7 +151,7 @@ pub struct WeightValue(u16);
 
 impl WeightValue {
     pub fn new(value: u16) -> Result<Self, String> {
-        if (100..=900).contains(&value) && value % 100 == 0 {
+        if (100..=900).contains(&value) && value.is_multiple_of(100) {
             Ok(Self(value))
         } else {
             Err(format!("Invalid weight value: {}", value))

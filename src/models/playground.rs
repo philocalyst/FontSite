@@ -158,11 +158,11 @@ impl Color {
         Ok(Self { r, g, b })
     }
 
-    pub fn to_hex(&self) -> String {
+    pub fn to_hex(self) -> String {
         format!("#{:02x}{:02x}{:02x}", self.r, self.g, self.b)
     }
 
-    pub fn to_rgb(&self) -> String {
+    pub fn to_rgb(self) -> String {
         format!("rgb({}, {}, {})", self.r, self.g, self.b)
     }
 }
