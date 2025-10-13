@@ -19,11 +19,10 @@ pub fn ColorPicker(
             <input
                 type="color"
                 class="color-input"
-                prop:value=move || color().to_hex()
+                prop:value=move || color.get().to_hex()
                 on:input=handle_change
                 aria-label="Text color"
             />
         </div>
     }
 }
-

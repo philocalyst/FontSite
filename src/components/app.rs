@@ -1,4 +1,6 @@
 // src/components/app.rs
+use leptos::prelude::AddAnyAttr;
+use leptos::prelude::ClassAttribute;
 use leptos::prelude::ElementChild;
 use leptos::*;
 use leptos_meta::*;

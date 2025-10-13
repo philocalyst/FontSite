@@ -28,6 +28,8 @@ pub fn FontDetailPage(slug: Signal<FontSlug>) -> impl IntoView {
             >
                 {move || {
                     let f = font.get().unwrap();
+
+                    let f_mems = f.clone();
                     view! {
                         <div class="font-detail-content">
                             <FontDetailHeader
@@ -94,13 +96,13 @@ pub fn FontDetailPage(slug: Signal<FontSlug>) -> impl IntoView {
                                 </div>
                             </section>
 
-                            <FontMetadata font=f.clone()/>
-                            <FontAbout font=f.clone()/>
-                            <FontContributors font=f.clone()/>
+                            <FontMetadata font=f_mems.clone()/>
+                            <FontAbout font=f_mems.clone()/>
+                            <FontContributors font=f_mems.as_ref().clone()/>
 
                             <DownloadModal
                                 open=download_open
-                                font=f.clone()
+                                font=f_mems.clone()
                                 on_close=move || set_download_open.set(false)
                             />
                         </div>
@@ -202,30 +204,32 @@ fn FontAbout(font: Arc<LoadedFontFamily>) -> impl IntoView {
 }
 
 #[component]
-fn FontContributors(font: Arc<LoadedFontFamily>) -> impl IntoView {
-    let foundry_website = font.foundry.website.clone();
-    let designers = font.designers.clone();
-    let contributors = font.contributors.clone();
+fn FontContributors(font: LoadedFontFamily) -> impl IntoView {
+    let foundry_name = font.foundry.name.clone();
+    let foundry_website = Memo::new(move |_| font.foundry.website.clone());
+    let designers = Memo::new(move |_| font.designers.clone());
+    let contributors = Memo::new(move |_| font.contributors.clone());
+
     view! {
         <section class="font-contributors">
             <h2>"Contributors"</h2>
 
             <div class="foundry">
                 <h3>"Foundry"</h3>
-                <p>{font.foundry.name.clone()}</p>
-                <Show when=move || foundry_website.is_some()>
-                    <a href=font.foundry.website.clone().unwrap() target="_blank">
+                <p>{foundry_name}</p>
+                <Show when=move || foundry_website.get().is_some()>
+                    <a href=foundry_website.get().clone().unwrap() target="_blank">
                         "Website"
                     </a>
-                </Show>.
+                </Show>
             </div>
 
-            <Show when=move || !designers.is_empty()>
+            <Show when=move || !designers.get().is_empty()>
                 <div class="designers">
                     <h3>"Designers"</h3>
                     <ul>
                         <For
-                            each=move || font.designers.clone()
+                            each=move || designers.get()
                             key=|p| p.name.clone()
                             children=move |person| {
                                 view! { <PersonCard person=person/> }
@@ -235,12 +239,12 @@ fn FontContributors(font: Arc<LoadedFontFamily>) -> impl IntoView {
                 </div>
             </Show>
 
-            <Show when=move || !contributors.is_empty()>
+            <Show when=move || !contributors.get().is_empty()>
                 <div class="contributors">
                     <h3>"Contributors"</h3>
                     <ul>
                         <For
-                            each=move || font.contributors.clone()
+                            each=move || contributors.get()
                             key=|p| p.name.clone()
                             children=move |person| {
                                 view! { <PersonCard person=person/> }
