@@ -12,36 +12,40 @@ pub fn FontCard(font: Arc<LoadedFontFamily>) -> impl IntoView {
     let (playground, set_playground) = signal(PlaygroundState::default());
     let (current_weight_idx, set_current_weight_idx) = signal(0usize);
 
-    let weights: Vec<WeightValue> = font.members.iter().map(|m| m.weight).collect();
+    let f = font.clone();
+    let weights: Memo<Vec<WeightValue>> =
+        Memo::new(move |_| f.members.iter().map(|m| m.weight).collect());
 
-    let current_weight = move || {
+    let current_weight: Signal<WeightValue> = Signal::derive(move || {
         let idx = current_weight_idx.get();
         weights
+            .get()
             .get(idx)
             .copied()
             .unwrap_or(WeightValue::new(400).unwrap())
-    };
+    });
 
     let displayed_text = move || {
         let state = playground.get();
         state.apply_text(&state.text)
     };
 
+    let f = font.clone();
     let font_style = move || {
         let state = playground.get();
         format!(
             "font-family: '{}'; font-size: {}; line-height: {}; letter-spacing: {}; color: {}; font-weight: {};",
-            font.name,
+            f.name,
             state.font_size.as_px(),
             state.line_spacing.value(),
             state.letter_spacing.as_em(),
             state.color.to_rgb(),
-            current_weight().value()
+            current_weight.get().value()
         )
     };
 
     view! {
-        <A href=format!("/{}" , font.slug) class="font-card">
+        <A href=format!("/{}" , font.slug) attr:class="font-card">
             <div class="font-card-header">
                 <div class="font-card-title">
                     <h2>{font.name.clone()}</h2>
@@ -64,10 +68,10 @@ pub fn FontCard(font: Arc<LoadedFontFamily>) -> impl IntoView {
                     />
 
                     <weight_toggle::WeightToggle
-                        weights=weights.clone()
-                        current_weight=Signal::derive(current_weight)
+                        weights=weights.get()
+                        current_weight=current_weight
                         on_change=move |weight| {
-                            if let Some(idx) = weights.iter().position(|w| *w == weight) {
+                            if let Some(idx) = weights.get().iter().position(|w| *w == weight) {
                                 set_current_weight_idx.set(idx);
                             }
                         }
