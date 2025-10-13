@@ -7,8 +7,8 @@ use std::hash::Hash;
 pub fn MultiSelect<T>(
     options: Vec<T>,
     selected: Signal<HashSet<T>>,
-    on_change: impl Fn(HashSet<T>) + 'static + Copy,
-    display: impl Fn(&T) -> &str + 'static + Copy,
+    on_change: impl Fn(HashSet<T>) + 'static + Copy + Send + Sync,
+    display: impl Fn(&T) -> &str + 'static + Copy + Send + Sync,
 ) -> impl IntoView
 where
     T: Clone + PartialEq + Eq + Hash + 'static + Send + Sync,
@@ -27,18 +27,23 @@ where
         <div class="multi-select">
             <For
                 each=move || options.clone()
-                key=|opt| display(opt).to_string()
+                key=move |opt| display(opt).to_string()
                 children=move |option: T| {
-                    let opt_clone = option.clone();
-                    let is_selected = move || selected.get().contains(&opt_clone);
+                    // Prepare owned data up front
+                    let label: String = display(&option).to_string();
+                    let option_for_toggle = option.clone();
+                    let option_for_selected = option.clone();
+
+                    // reactive selected predicate captures an owned T clone
+                    let is_selected = move || selected.get().contains(&option_for_selected);
 
                     view! {
                         <button
                             class="multi-select-option"
                             class:selected=is_selected
-                            on:click=move |_| toggle(option.clone())
+                            on:click=move |_| toggle(option_for_toggle.clone())
                         >
-                            {display(&option)}
+                            {label.clone()}
                         </button>
                     }
                 }

@@ -1,12 +1,12 @@
 // src/components/atoms/weight_toggle.rs
-use leptos::{prelude::*, view};
 use crate::models::font::WeightValue;
+use leptos::{prelude::*, view};
 
 #[component]
 pub fn WeightToggle(
     weights: Vec<WeightValue>,
     current_weight: Signal<WeightValue>,
-    on_change: impl Fn(WeightValue) + 'static + Copy,
+    on_change: impl Fn(WeightValue) + 'static + Send + Sync,
 ) -> impl IntoView {
     let cycle = move |_| {
         let current = current_weight.get();

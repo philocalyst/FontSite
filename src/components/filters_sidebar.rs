@@ -11,7 +11,7 @@ pub fn FiltersSidebar(
     open: ReadSignal<bool>,
     filters: ReadSignal<ActiveFilters>,
     set_filters: WriteSignal<ActiveFilters>,
-    on_close: impl Fn() + 'static + Copy,
+    on_close: impl Fn() + 'static + Copy + Send + Sync,
 ) -> impl IntoView {
     let backdrop_click = move |_| {
         on_close();
