@@ -1,5 +1,5 @@
 // src/routes/mod.rs
-use leptos::{prelude::*, *};
+use leptos::prelude::*;
 use leptos_router::components::{Route, Router, Routes};
 use leptos_router::hooks::use_params_map;
 use leptos_router::path;

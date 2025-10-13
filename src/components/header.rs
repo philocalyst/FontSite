@@ -9,7 +9,7 @@ use crate::state::use_app_state;
 #[component]
 pub fn Header(#[prop(default = false)] sticky: bool) -> impl IntoView {
     let state = use_app_state();
-    let search_input_ref = create_node_ref::<html::Input>();
+    let search_input_ref: NodeRef<html::Input> = NodeRef::new();
 
     // Handle "/" keyboard shortcut
     let handle_slash = window_event_listener(ev::keydown, move |ev: KeyboardEvent| {

@@ -10,7 +10,7 @@ use crate::state::use_app_state;
 #[component]
 pub fn FontListPage() -> impl IntoView {
     let state = use_app_state();
-    let filtered_fonts = create_memo(move |_| state.filtered_fonts());
+    let filtered_fonts = Memo::new(move |_| state.filtered_fonts());
 
     view! {
         <div class="font-list-page">

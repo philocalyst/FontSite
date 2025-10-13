@@ -1,6 +1,4 @@
-// src/components/font_detail_page.rs
-use leptos::{prelude::*, *};
-use std::rc::Rc;
+use leptos::prelude::*;
 use std::sync::Arc;
 
 use super::atoms::slider::Slider;
@@ -13,10 +11,10 @@ use crate::state::use_app_state;
 #[component]
 pub fn FontDetailPage(slug: Signal<FontSlug>) -> impl IntoView {
     let state = use_app_state();
-    let (download_open, set_download_open) = create_signal(false);
-    let (global_playground, set_global_playground) = create_signal(PlaygroundState::default());
+    let (download_open, set_download_open) = signal(false);
+    let (global_playground, set_global_playground) = signal(PlaygroundState::default());
 
-    let font = create_memo(move |_| state.fonts.get().into_iter().find(|f| f.slug == slug.get()));
+    let font = Memo::new(move |_| state.fonts.get().into_iter().find(|f| f.slug == slug.get()));
 
     view! {
         <div class="font-detail-page">
@@ -261,6 +259,7 @@ fn FontContributors(font: LoadedFontFamily) -> impl IntoView {
 fn PersonCard(person: crate::models::Person) -> impl IntoView {
     let role = person.role.clone();
     let website = person.website.clone();
+
     view! {
         <li class="person-card">
             <span class="person-name">{person.name.clone()}</span>
