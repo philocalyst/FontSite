@@ -35,7 +35,7 @@ pub fn Header(#[prop(default = false)] sticky: bool) -> impl IntoView {
     view! {
         <header class=class>
             <div class="header-content">
-                <A href="/" class="logo">
+                <A href="/" attr:class="logo">
                     <h1>"Baladi"</h1>
                 </A>
 
