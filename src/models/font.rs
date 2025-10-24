@@ -530,7 +530,9 @@ impl Display for Calligraphy {
 pub enum Technology {
     VariableFont,
     ColorFont,
-    OpenTypeFeatures,
+    SmallCaps,
+    Kerning,
+    Ordinals,
     Ligatures,
     AlternateGlyphs,
 }
@@ -540,7 +542,9 @@ impl Technology {
         match self {
             Self::VariableFont => "Variable Font",
             Self::ColorFont => "Color Font",
-            Self::OpenTypeFeatures => "OpenType Features",
+            Self::SmallCaps => "Small Caps",
+            Self::Kerning => "Kerning",
+            Self::Ordinals => "Ordinals",
             Self::Ligatures => "Ligatures",
             Self::AlternateGlyphs => "Alternate Glyphs",
         }
@@ -550,7 +554,9 @@ impl Technology {
         &[
             Self::VariableFont,
             Self::ColorFont,
-            Self::OpenTypeFeatures,
+            Self::SmallCaps,
+            Self::Kerning,
+            Self::Ordinals,
             Self::Ligatures,
             Self::AlternateGlyphs,
         ]
