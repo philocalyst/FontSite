@@ -11,12 +11,10 @@ use crate::models::FontSlug;
 pub fn AppRoutes() -> impl IntoView {
     view! {
         <Router>
-            <main>
-                <Routes fallback=|| view! { <div>"Route not found"</div> }>
-                    <Route path=path!("/") view=FontListPage/>
-                    <Route path=path!("/:slug") view=FontDetailRoute/>
-                </Routes>
-            </main>
+            <Routes fallback=|| view! { <div>"Route not found"</div> }>
+                <Route path=path!("/") view=FontListPage/>
+                <Route path=path!("/:slug") view=FontDetailRoute/>
+            </Routes>
         </Router>
     }
 }
