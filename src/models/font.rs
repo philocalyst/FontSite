@@ -3,6 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
+use std::fmt::Display;
 use std::str::FromStr;
 
 /// A font family loaded in the frontend
@@ -44,7 +45,7 @@ impl FromStr for FontSlug {
     }
 }
 
-impl std::fmt::Display for FontSlug {
+impl Display for FontSlug {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.0)
     }
@@ -83,7 +84,7 @@ impl FontForm {
         }
     }
 
-    pub fn all() -> &'static [FontForm] {
+    pub const fn all() -> &'static [FontForm] {
         &[
             Self::Serif,
             Self::SansSerif,
@@ -108,9 +109,9 @@ impl FromStr for FontForm {
     }
 }
 
-impl std::fmt::Display for FontForm {
+impl Display for FontForm {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.as_str())
+        f.write_str(self.as_str())
     }
 }
 
@@ -121,12 +122,24 @@ pub struct Foundry {
     pub email: Option<String>,
 }
 
+impl Display for Foundry {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.name)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Person {
     pub name: String,
     pub email: Option<String>,
     pub website: Option<String>,
     pub role: Option<String>,
+}
+
+impl Display for Person {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.name)
+    }
 }
 
 /// Individual font weight/style
@@ -182,6 +195,12 @@ impl WeightValue {
     }
 }
 
+impl Display for WeightValue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SlopeValue(f32);
 
@@ -200,6 +219,12 @@ impl SlopeValue {
         } else {
             "italic"
         }
+    }
+}
+
+impl Display for SlopeValue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
     }
 }
 
@@ -224,6 +249,12 @@ impl WidthValue {
     }
 }
 
+impl Display for WidthValue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct UnicodeRange {
     pub start: u32,
@@ -237,6 +268,12 @@ impl UnicodeRange {
 
     pub fn contains(&self, codepoint: u32) -> bool {
         self.start <= codepoint && codepoint <= self.end
+    }
+}
+
+impl Display for UnicodeRange {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "U+{:04X}-U+{:04X}", self.start, self.end)
     }
 }
 
@@ -254,6 +291,12 @@ impl OpenTypeFeature {
 
     pub fn tag(&self) -> &str {
         &self.0
+    }
+}
+
+impl Display for OpenTypeFeature {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
     }
 }
 
@@ -306,7 +349,7 @@ impl WritingSystem {
         }
     }
 
-    pub fn all_common() -> &'static [WritingSystem] {
+    pub const fn all_common() -> &'static [WritingSystem] {
         &[
             Self::Latin,
             Self::Arabic,
@@ -320,6 +363,12 @@ impl WritingSystem {
     }
 }
 
+impl Display for WritingSystem {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.display_name())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct Language(String);
 
@@ -330,6 +379,12 @@ impl Language {
 
     pub fn code(&self) -> &str {
         &self.0
+    }
+}
+
+impl Display for Language {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
     }
 }
 
@@ -363,7 +418,7 @@ impl Feeling {
         }
     }
 
-    pub fn all() -> &'static [Feeling] {
+    pub const fn all() -> &'static [Feeling] {
         &[
             Self::Elegant,
             Self::Playful,
@@ -376,6 +431,12 @@ impl Feeling {
             Self::Friendly,
             Self::Serious,
         ]
+    }
+}
+
+impl Display for Feeling {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.display_name())
     }
 }
 
@@ -405,7 +466,7 @@ impl Appearance {
         }
     }
 
-    pub fn all() -> &'static [Appearance] {
+    pub const fn all() -> &'static [Appearance] {
         &[
             Self::Rounded,
             Self::Sharp,
@@ -416,6 +477,12 @@ impl Appearance {
             Self::Contrast,
             Self::Uniform,
         ]
+    }
+}
+
+impl Display for Appearance {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.display_name())
     }
 }
 
@@ -441,7 +508,7 @@ impl Calligraphy {
         }
     }
 
-    pub fn all() -> &'static [Calligraphy] {
+    pub const fn all() -> &'static [Calligraphy] {
         &[
             Self::Broad,
             Self::Pointed,
@@ -450,6 +517,12 @@ impl Calligraphy {
             Self::Marker,
             Self::None,
         ]
+    }
+}
+
+impl Display for Calligraphy {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.display_name())
     }
 }
 
@@ -473,7 +546,7 @@ impl Technology {
         }
     }
 
-    pub fn all() -> &'static [Technology] {
+    pub const fn all() -> &'static [Technology] {
         &[
             Self::VariableFont,
             Self::ColorFont,
@@ -481,5 +554,11 @@ impl Technology {
             Self::Ligatures,
             Self::AlternateGlyphs,
         ]
+    }
+}
+
+impl Display for Technology {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.display_name())
     }
 }
