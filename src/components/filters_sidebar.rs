@@ -13,17 +13,12 @@ pub fn FiltersSidebar(
     set_filters: WriteSignal<ActiveFilters>,
     on_close: impl Fn() + 'static + Copy + Send + Sync,
 ) -> impl IntoView {
-    let backdrop_click = move |_| {
-        on_close();
-    };
-
     let sidebar_click = move |ev: ev::MouseEvent| {
         ev.stop_propagation();
     };
 
     view! {
         <Show when=move || open.get()>
-            <div class="filters-overlay" on:click=backdrop_click>
                 <aside class="filters-sidebar" on:click=sidebar_click>
                         <h2>"Filters"</h2>
 
@@ -95,7 +90,6 @@ pub fn FiltersSidebar(
                         </FilterSection>
                     </div>
                 </aside>
-            </div>
         </Show>
     }
 }

@@ -39,7 +39,6 @@ pub fn Header(#[prop(default = false)] sticky: bool) -> impl IntoView {
                     <h1>"Baladi"</h1>
                 </A>
 
-                <div class="search-container">
                     <input
                         type="search"
                         placeholder="Search fonts (Press / to focus)"
@@ -48,7 +47,6 @@ pub fn Header(#[prop(default = false)] sticky: bool) -> impl IntoView {
                         on:input=on_search_input
                         prop:value=move || state.search_query.get()
                     />
-                </div>
 
                 <button
                     class="filters-button"
