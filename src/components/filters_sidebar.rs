@@ -25,12 +25,7 @@ pub fn FiltersSidebar(
         <Show when=move || open.get()>
             <div class="filters-overlay" on:click=backdrop_click>
                 <aside class="filters-sidebar" on:click=sidebar_click>
-                    <div class="filters-header">
                         <h2>"Filters"</h2>
-                        <button class="close-button" on:click=move |_| on_close()>
-                            "×"
-                        </button>
-                    </div>
 
                     <div class="filters-content">
                         <FilterSection title="Font Form">
