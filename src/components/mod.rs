@@ -1,4 +1,3 @@
-// src/components/mod.rs
 pub mod app;
 pub mod atoms;
 pub mod clear_filters_button;

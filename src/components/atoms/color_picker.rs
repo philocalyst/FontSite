@@ -1,4 +1,3 @@
-// src/components/atoms/color_picker.rs
 use crate::models::playground::Color;
 use leptos::{prelude::*, view};
 

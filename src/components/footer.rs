@@ -1,4 +1,3 @@
-// src/components/footer.rs
 use leptos::prelude::*;
 
 #[component]

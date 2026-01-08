@@ -1,4 +1,3 @@
-// src/components/font_card.rs
 use leptos::{prelude::*, view};
 
 use leptos_router::components::A;

@@ -1,4 +1,3 @@
-// src/utils/mod.rs
 //! Utility functions
 
 /// Stub: Load fonts from manifest files

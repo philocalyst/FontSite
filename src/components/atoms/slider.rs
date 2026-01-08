@@ -1,4 +1,3 @@
-// src/components/atoms/slider.rs
 use leptos::{prelude::*, view};
 
 #[component]

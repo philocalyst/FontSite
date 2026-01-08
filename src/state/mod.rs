@@ -1,9 +1,8 @@
-// src/state/mod.rs
 //! Global application state
 
 use crate::models::{ActiveFilters, LoadedFontFamily};
 use leptos::prelude::Get;
-use leptos::prelude::{ReadSignal, WriteSignal, expect_context, provide_context, signal};
+use leptos::prelude::{expect_context, provide_context, signal, ReadSignal, WriteSignal};
 use std::sync::Arc;
 
 #[derive(Clone)]

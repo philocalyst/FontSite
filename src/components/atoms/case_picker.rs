@@ -1,4 +1,3 @@
-// src/components/atoms/case_picker.rs
 use crate::models::playground::CaseMode;
 use leptos::{prelude::*, view};
 

@@ -1,4 +1,3 @@
-// src/components/clear_filters_button.rs
 use leptos::prelude::*;
 
 use crate::state::use_app_state;

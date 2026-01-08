@@ -1,4 +1,3 @@
-// src/components/atoms/mod.rs
 pub mod case_picker;
 pub mod color_picker;
 pub mod multi_select;

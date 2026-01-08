@@ -1,4 +1,3 @@
-// src/models/filter.rs
 //! Filter state models
 
 use super::font::*;

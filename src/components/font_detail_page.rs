@@ -1,4 +1,3 @@
-use leptos::prelude::*;
 use std::sync::Arc;
 
 use super::atoms::slider::Slider;

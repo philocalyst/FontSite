@@ -1,4 +1,3 @@
-// src/components/header.rs
 use leptos::{prelude::*, *};
 use leptos_router::components::A;
 use web_sys::KeyboardEvent;
