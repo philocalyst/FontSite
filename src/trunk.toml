@@ -1,0 +1,8 @@
+
+# Trunk.toml
+[build]
+target = "wasm32-unknown-unknown"
+release = true
+
+[watch]
+# ignore files if needed
